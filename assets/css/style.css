@@ -981,7 +981,7 @@ textarea.form-control {
 }
 
 .form-control::placeholder {
-    color: #8a8a8a
+    color: var(--muted)
 }
 
 .form-control:focus,
