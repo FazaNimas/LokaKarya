@@ -1724,14 +1724,14 @@ a.product-media {
 /* Panel manfaat: foto samar di seluruh panel, sedikit lebih jelas di bawah */
 .benefit-panel {
     background:
-        linear-gradient(to bottom, rgb(238 243 221 / .95) 35%, rgb(238 243 221 / .78)),
+        linear-gradient(to bottom, rgb(238 243 221 / .97) 35%, rgb(238 243 221 / .89)),
         url("../img/photos/keranjang-anyam.jpg") center / cover,
         var(--panel-lime)
 }
 
 /* Ilustrasi vektor di bagian bawah panel manfaat */
 .panel-art {
-    width: min(100%, 320px);
+    width: min(100%, 420px);
     height: auto;
     margin: auto auto 0;
     padding-top: 28px
