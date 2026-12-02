@@ -108,6 +108,12 @@ Sitemap lengkap (termasuk struktur teknis, alur data, dan rencana fase berikutny
 
 ![Sitemap LokaKarya](docs/Sitemap%20LokaKarya.png)
 
+## Flowchart
+
+Alur pengguna: belanja produk, mencari bank sampah, dan setor sampah. Sumber: [Figma](https://www.figma.com/design/PoGctK8bkFvyKu710ViZau/Desain-Web?node-id=249-615).
+
+![Flowchart LokaKarya](docs/Flowchart%20LokaKarya.png)
+
 ## Design Reference
 
 - [Figma Mockup](https://www.figma.com/design/PoGctK8bkFvyKu710ViZau/Desain-Web?node-id=125-163)
