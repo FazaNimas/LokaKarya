@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <p class="material">Bahan: ${p.materials}</p>
             <strong class="price">${p.priceFormatted.replace('Rp', 'Rp ')}</strong>
             <a class="btn btn-wa" href="${waLink(p.whatsappText)}" target="_blank" rel="noopener">Beli via WhatsApp</a>
-            ${p.marketplaceUrl ? `<a class="link-market" href="${p.marketplaceUrl}" target="_blank" rel="noopener">Lihat di Marketplace</a>` : ''}
+            <a class="link-market" href="produk.html?id=${p.id}">Lihat Detail Produk</a>
           </div>
         </article>
       </div>`).join('');

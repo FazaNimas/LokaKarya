@@ -55,7 +55,7 @@ LokaKarya
     │   │   ├── Bahan
     │   │   ├── Harga simulasi
     │   │   ├── Beli via WhatsApp → kanal eksternal simulasi
-    │   │   └── Lihat di Marketplace → kanal eksternal simulasi
+    │   │   └── Lihat Detail Produk → produk.html?id=<id produk>
     │   ├── Muat Lebih Banyak
     │   └── Empty state + tombol tampilkan semua produk
     │
