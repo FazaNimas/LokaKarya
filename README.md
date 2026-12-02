@@ -142,3 +142,11 @@ Bootstrap dan Google Fonts dimuat melalui CDN sehingga koneksi internet diperluk
 ## Batasan Phase 1
 
 Belum tersedia backend, database, autentikasi, checkout, pembayaran, atau halaman katalog terpisah. Form setor sampah tidak menyimpan data; isiannya diteruskan lewat WhatsApp ke nomor simulasi.
+
+## Kredit Foto
+
+Foto dari [Unsplash](https://unsplash.com) (Unsplash License), hanya sebagai ilustrasi dan bukan foto mitra LokaKarya:
+
+- `botol-plastik.jpg` — Jonathan Chng
+- `keranjang-anyam.jpg` — Baptiste Riethmann
+- `penganyam-bambu.jpg` — Ama Journey

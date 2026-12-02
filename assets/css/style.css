@@ -1661,3 +1661,45 @@ a.product-media {
 .map-info .btn+.btn {
     margin-left: 8px
 }
+
+/* ---------- Foto asli (Unsplash) yang dibaurkan ke halaman ---------- */
+/* Hero beranda: foto samar di belakang, memudar ke warna halaman */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../img/photos/keranjang-anyam.jpg") center / cover;
+    opacity: .16;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent);
+    pointer-events: none
+}
+
+.hero>.container {
+    position: relative
+}
+
+/* Banner halaman lokasi: foto dilapisi hijau tua supaya judul terbaca */
+.page-hero {
+    background:
+        linear-gradient(90deg, rgb(26 64 38 / .96) 25%, rgb(31 75 44 / .72)),
+        url("../img/photos/botol-plastik.jpg") center / cover
+}
+
+/* Panel manfaat: foto menempel ke tepi bawah dan memudar ke atas */
+.benefit-panel {
+    overflow: hidden
+}
+
+.benefit-panel .panel-art {
+    flex: 1 0 280px;
+    width: calc(100% + 48px);
+    max-width: none;
+    height: 280px;
+    margin: 8px -24px -24px;
+    padding: 0;
+    object-fit: cover;
+    object-position: right center;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
+    mask-image: linear-gradient(to bottom, transparent, #000 30%)
+}
