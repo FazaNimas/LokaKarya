@@ -1736,3 +1736,30 @@ a.product-media {
     margin: auto auto 0;
     padding-top: 28px
 }
+
+/* ---------- Poles kecil carousel: produk utuh di atas area label ---------- */
+.hero-carousel {
+    background: radial-gradient(circle at 50% 35%, #fff, #eef6f0 60%, var(--soft-green))
+}
+
+.hero-slide>img {
+    top: 20px;
+    left: 64px;
+    width: calc(100% - 128px);
+    height: calc(100% - 172px);
+    object-fit: contain
+}
+
+/* Warna bawah memakai hijau merek, hanya di belakang label */
+.hero-slide::after {
+    inset: 52% 0 0;
+    background: linear-gradient(to top, var(--forest) 42%, rgb(31 75 44 / .82) 62%, rgb(31 75 44 / 0))
+}
+
+@media (max-width: 767.98px) {
+    .hero-slide>img {
+        left: 24px;
+        width: calc(100% - 48px);
+        height: calc(100% - 190px)
+    }
+}
