@@ -1187,13 +1187,6 @@ textarea.form-control {
     margin: 0
 }
 
-.panel-art {
-    width: min(100%, 320px);
-    height: auto;
-    margin: auto auto 0;
-    padding-top: 28px
-}
-
 /* ---------- Footer ---------- */
 .site-footer {
     background: linear-gradient(135deg, #1f4b2c, var(--deep));
@@ -1728,20 +1721,10 @@ a.product-media {
         url("../img/photos/botol-plastik.jpg") center / cover
 }
 
-/* Panel manfaat: foto menempel ke tepi bawah dan memudar ke atas */
+/* Panel manfaat: foto samar di seluruh panel, sedikit lebih jelas di bawah */
 .benefit-panel {
-    overflow: hidden
-}
-
-.benefit-panel .panel-art {
-    flex: 1 0 280px;
-    width: calc(100% + 48px);
-    max-width: none;
-    height: 280px;
-    margin: 8px -24px -24px;
-    padding: 0;
-    object-fit: cover;
-    object-position: right center;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
-    mask-image: linear-gradient(to bottom, transparent, #000 30%)
+    background:
+        linear-gradient(to bottom, rgb(238 243 221 / .95) 35%, rgb(238 243 221 / .78)),
+        url("../img/photos/keranjang-anyam.jpg") center / cover,
+        var(--panel-lime)
 }
