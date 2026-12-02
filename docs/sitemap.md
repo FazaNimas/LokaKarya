@@ -133,7 +133,8 @@ LokaKarya
 │   │   ├── data.js
 │   │   ├── main.js
 │   │   ├── lokasi.js
-│   │   └── produk.js
+│   │   ├── produk.js
+│   │   └── navbar.js
 │   └── img/
 │       ├── hero/
 │       ├── icons/

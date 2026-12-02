@@ -137,6 +137,7 @@ Bootstrap dan Google Fonts dimuat melalui CDN sehingga koneksi internet diperluk
 - `assets/js/produk.js` — mengisi halaman detail produk dari `data.js`.
 - `lokasi.html` — halaman direktori bank sampah.
 - `assets/js/lokasi.js` — pencarian, filter, dan peta di halaman lokasi.
+- `assets/js/navbar.js` — navbar mengecil dan agak transparan saat halaman di-scroll.
 - `assets/img/` — aset visual lokal hasil ekspor Figma.
 
 ## Batasan Phase 1
