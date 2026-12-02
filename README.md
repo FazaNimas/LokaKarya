@@ -97,7 +97,7 @@ LokaKarya dikembangkan menggunakan HTML5, CSS3, Bootstrap 5, dan Vanilla JavaScr
 - Benefit cards.
 - Katalog 8 produk simulasi dengan filter kategori dan tombol Muat Lebih Banyak.
 - Halaman detail produk (`produk.html?id=...`) berisi foto, harga, deskripsi, bahan, asal material, penjual, tombol beli, dan rekomendasi produk lainnya.
-- Direktori 4 bank sampah simulasi dengan pencarian, filter material, kartu dan pin peta yang saling sinkron, serta link Google Maps.
+- Halaman lokasi bank sampah (`lokasi.html`) berisi 4 lokasi simulasi dengan pencarian, filter material, kartu dan pin peta yang saling sinkron, serta link Google Maps. Landing page menampilkan cuplikan 2 lokasi.
 - Form setor sampah simulasi dengan validasi nama, WhatsApp, jenis sampah, tanggal, lokasi, dan metode setor; lokasi tujuan menyesuaikan jenis sampah.
 - Success state form yang membedakan pengajuan simulasi dari konfirmasi jadwal.
 - Footer kontak, media sosial, dan label data simulasi.
@@ -135,8 +135,10 @@ Bootstrap dan Google Fonts dimuat melalui CDN sehingga koneksi internet diperluk
 - `assets/js/data.js` — data produk, manfaat, lokasi, dan konfigurasi kontak.
 - `assets/js/main.js` — rendering dan interaksi Vanilla JavaScript untuk landing page.
 - `assets/js/produk.js` — mengisi halaman detail produk dari `data.js`.
+- `lokasi.html` — halaman direktori bank sampah.
+- `assets/js/lokasi.js` — pencarian, filter, dan peta di halaman lokasi.
 - `assets/img/` — aset visual lokal hasil ekspor Figma.
 
 ## Batasan Phase 1
 
-Belum tersedia backend, database, autentikasi, checkout, pembayaran, halaman katalog terpisah, atau direktori terpisah. Form setor sampah hanya merupakan simulasi frontend.
+Belum tersedia backend, database, autentikasi, checkout, pembayaran, atau halaman katalog terpisah. Form setor sampah hanya merupakan simulasi frontend.

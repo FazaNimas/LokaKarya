@@ -20,7 +20,7 @@ LokaKarya
     │   ├── Logo LokaKarya → `#beranda`
     │   ├── Beranda → `#beranda`
     │   ├── Katalog Produk → `#katalog-produk`
-    │   ├── Lokasi Bank Sampah → `#lokasi-bank-sampah`
+    │   ├── Lokasi Bank Sampah → `lokasi.html`
     │   ├── Setor Sampah → `#form-setor`
     │   ├── Kontak → `#kontak`
     │   └── CTA Setor Sampah → `#form-setor`
@@ -30,7 +30,7 @@ LokaKarya
     │   ├── Headline utama
     │   ├── Deskripsi platform
     │   ├── CTA Jelajahi Produk → `#katalog-produk`
-    │   ├── CTA Cari Bank Sampah → `#lokasi-bank-sampah`
+    │   ├── CTA Cari Bank Sampah → `lokasi.html`
     │   ├── Label data simulasi
     │   └── Carousel 4 produk pilihan (ganti otomatis tiap 4 detik)
     │       ├── Foto, kategori, nama, dan harga produk
@@ -59,20 +59,9 @@ LokaKarya
     │   ├── Muat Lebih Banyak
     │   └── Empty state + tombol tampilkan semua produk
     │
-    ├── Lokasi Bank Sampah (`#lokasi-bank-sampah`)
-    │   ├── Judul dan jumlah hasil
-    │   ├── Pencarian nama atau alamat
-    │   ├── Filter jenis sampah
-    │   ├── Daftar 4 lokasi simulasi
-    │   │   ├── Nama lokasi
-    │   │   ├── Alamat simulasi
-    │   │   ├── Jam operasional simulasi
-    │   │   ├── Jenis sampah yang diterima
-    │   │   └── Buka Google Maps → pencarian eksternal simulasi
-    │   ├── Peta skematik dengan pin bernomor
-    │   ├── Kartu ↔ pin aktif saling sinkron
-    │   ├── Pesan cadangan bila peta gagal dimuat
-    │   └── Empty state + tombol hapus pencarian & filter
+    ├── Cuplikan Lokasi Bank Sampah (`#lokasi-bank-sampah`)
+    │   ├── 2 lokasi simulasi
+    │   └── Lihat semua lokasi → `lokasi.html`
     │
     ├── Form Setor Sampah (`#form-setor`)
     │   ├── Judul dan keterangan simulasi
@@ -96,13 +85,24 @@ LokaKarya
     └── Footer (`#kontak`)
         ├── Tentang LokaKarya
         ├── Tautan Katalog Produk → `#katalog-produk`
-        ├── Tautan Lokasi Bank Sampah → `#lokasi-bank-sampah`
+        ├── Tautan Lokasi Bank Sampah → `lokasi.html`
         ├── Tautan Setor Sampah → `#form-setor`
         ├── Email simulasi
         ├── WhatsApp simulasi
         ├── Media sosial simulasi
         ├── Hak cipta
         └── Label data simulasi untuk praktikum
+
+LokaKarya
+└── Lokasi Bank Sampah (`lokasi.html`)
+    ├── Header (menu Lokasi Bank Sampah aktif)
+    ├── Judul halaman
+    ├── Pencarian nama atau alamat, filter jenis sampah
+    ├── Jumlah hasil dan daftar 4 lokasi simulasi (nama, jenis sampah, alamat, jam, Google Maps)
+    ├── Peta skematik dengan pin bernomor (sinkron dengan kartu)
+    ├── Kartu info lokasi terpilih + Petunjuk arah
+    ├── Empty state + tombol hapus pencarian & filter
+    └── Footer
 
 LokaKarya
 └── Detail Produk (`produk.html?id=<id produk>`, mis. `produk.html?id=prod-1`)
@@ -125,12 +125,14 @@ LokaKarya
 LokaKarya
 ├── index.html
 ├── produk.html
+├── lokasi.html
 ├── assets/
 │   ├── css/
 │   │   └── style.css
 │   ├── js/
 │   │   ├── data.js
 │   │   ├── main.js
+│   │   ├── lokasi.js
 │   │   └── produk.js
 │   └── img/
 │       ├── hero/
@@ -158,8 +160,7 @@ assets/js/main.js
     ├── render hero carousel
     ├── render benefits
     ├── render & filter products (+ muat lebih banyak)
-    ├── search/filter locations
-    ├── sync active card ↔ map pin
+    ├── render cuplikan lokasi
     ├── filter destination by waste type
     ├── validate deposit form
     └── mark active nav section
@@ -179,6 +180,8 @@ assets/js/produk.js
             ↓
 produk.html
 ```
+
+`assets/js/lokasi.js` membaca `dropPoints` dari `data.js` untuk mengisi daftar, pin, dan kartu info di `lokasi.html`.
 
 ## Navigasi Eksternal
 
@@ -229,7 +232,6 @@ Fase berikutnya **tidak otomatis berarti** checkout, pembayaran, atau transaksi 
 ## Halaman dan Fitur yang Belum Tersedia
 
 - Halaman katalog produk terpisah.
-- Halaman direktori bank sampah terpisah.
 - Halaman login dan registrasi.
 - Dashboard UMKM.
 - Dashboard admin.
