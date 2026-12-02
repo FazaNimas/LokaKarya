@@ -149,4 +149,3 @@ Foto dari [Unsplash](https://unsplash.com) (Unsplash License), hanya sebagai ilu
 
 - `botol-plastik.jpg` — Jonathan Chng
 - `keranjang-anyam.jpg` — Baptiste Riethmann
-- `penganyam-bambu.jpg` — Ama Journey

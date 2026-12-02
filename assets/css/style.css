@@ -1728,3 +1728,11 @@ a.product-media {
         url("../img/photos/keranjang-anyam.jpg") center / cover,
         var(--panel-lime)
 }
+
+/* Ilustrasi vektor di bagian bawah panel manfaat */
+.panel-art {
+    width: min(100%, 320px);
+    height: auto;
+    margin: auto auto 0;
+    padding-top: 28px
+}
