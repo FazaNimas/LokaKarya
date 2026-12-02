@@ -1841,3 +1841,28 @@ a.product-media {
         padding-top: 100px
     }
 }
+
+/* ---------- Judul section ---------- */
+.section-heading {
+    margin-bottom: 32px
+}
+
+.section-heading h2 {
+    color: var(--forest);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700
+}
+
+.section-heading p {
+    margin-top: 10px
+}
+
+/* Label kecil di atas judul */
+.section-heading .eyebrow {
+    margin: 0 0 8px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--olive)
+}
