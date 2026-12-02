@@ -173,13 +173,12 @@ a {
 /* Tombol sekunder ala "Muat Lebih Banyak" pada mockup */
 .btn-ghost {
     background: #fff;
-    border: 1.5px solid var(--text);
-    color: var(--text);
-    border-radius: var(--r-sm)
+    border: 1.5px solid var(--forest);
+    color: var(--forest)
 }
 
 .btn-ghost:hover {
-    background: var(--text);
+    background: var(--forest);
     color: #fff
 }
 
@@ -379,8 +378,8 @@ a {
 .hero-slide::after {
     content: "";
     position: absolute;
-    inset: 45% 0 0;
-    background: linear-gradient(to top, rgb(16 40 24 / .82), rgb(16 40 24 / 0));
+    inset: 30% 0 0;
+    background: linear-gradient(to top, rgb(16 40 24 / .92), rgb(16 40 24 / .8) 45%, rgb(16 40 24 / 0));
     pointer-events: none
 }
 
@@ -640,10 +639,11 @@ a {
     align-self: flex-start;
     display: inline-block;
     padding: 3px 10px;
-    border: 1px solid var(--soft-green);
-    border-radius: var(--r-sm);
-    background: #f6fbf7;
-    color: var(--text);
+    border: 1px solid transparent;
+    border-radius: var(--r-pill);
+    background: var(--soft-green);
+    color: var(--deep);
+    font-weight: 600;
     font-size: .75rem;
     margin-bottom: 10px
 }
@@ -677,7 +677,6 @@ a {
     background: var(--forest);
     border: 1px solid var(--forest);
     color: #fff;
-    border-radius: var(--r-sm);
     font-size: .8125rem;
     min-height: 40px;
     padding: .5rem .75rem
@@ -692,10 +691,12 @@ a {
 
 .link-market {
     display: block;
+    padding: 12px 0;
+    min-height: 44px;
     text-align: center;
     color: var(--text);
     font-size: .8125rem;
-    margin-top: 10px;
+    margin-top: 2px;
     text-underline-offset: 3px
 }
 
@@ -1075,7 +1076,6 @@ textarea.form-control {
 }
 
 .btn-submit {
-    border-radius: var(--r-sm);
     padding-inline: 1.25rem
 }
 
