@@ -133,10 +133,19 @@
                     <p>Temukan tempat penyetoran dan periksa jenis sampah yang diterima. Direktori lokasi simulasi.
                     </p>
                 </div>
-                <!-- Cuplikan: diisi main.js, daftar lengkapnya ada di lokasi.html -->
-                <div id="locationPreview" class="row g-3"></div>
-                <div class="text-center mt-4">
-                    <a class="btn btn-ghost" href="lokasi.html">Lihat semua lokasi</a>
+                <!-- Cuplikan: daftar dan pin diisi main.js, versi lengkap ada di lokasi.html -->
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <a class="map-box map-teaser" href="lokasi.html" aria-label="Buka peta lokasi bank sampah">
+                            <img src="assets/img/hero/map-preview.jpg" alt="" width="1880" height="1256" loading="lazy">
+                            <span id="previewPins"></span>
+                            <span class="map-teaser-label">Buka peta lengkap &rarr;</span>
+                        </a>
+                    </div>
+                    <div class="col-lg-6">
+                        <div id="locationPreview" class="location-list"></div>
+                        <a class="btn btn-primary mt-3" href="lokasi.html">Lihat semua lokasi</a>
+                    </div>
                 </div>
             </div>
         </section>

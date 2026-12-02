@@ -13,7 +13,7 @@ let idTerpilih = null;
 
 document.addEventListener('DOMContentLoaded', function () {
   const kotakCari = document.getElementById('locationSearch');
-  const pilihanJenis = document.getElementById('locationFilter');
+  const pilihanJenis = document.querySelector('.chip-group');
   const daftar = document.getElementById('locations');
   const lapisanPin = document.getElementById('mapPins');
 
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
   daftar.addEventListener('click', function (event) {
     if (event.target.closest('[data-reset]')) {
       kotakCari.value = '';
-      pilihanJenis.value = '';
+      document.getElementById('jenisSemua').checked = true;
       tampilkanLokasi();
       kotakCari.focus();
       return;
@@ -89,7 +89,7 @@ function saringLokasi(daftarLokasi, kataKunci, jenis) {
 
 function tampilkanLokasi() {
   const kataKunci = document.getElementById('locationSearch').value;
-  const jenis = document.getElementById('locationFilter').value;
+  const jenis = document.querySelector('input[name="jenis"]:checked').value;
   const hasil = saringLokasi(LOKAKARYA_DATA.dropPoints, kataKunci, jenis);
 
   document.getElementById('locationCount').textContent = hasil.length + ' lokasi ditemukan';

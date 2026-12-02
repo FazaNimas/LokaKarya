@@ -60,7 +60,7 @@ LokaKarya
     │   └── Empty state + tombol tampilkan semua produk
     │
     ├── Cuplikan Lokasi Bank Sampah (`#lokasi-bank-sampah`)
-    │   ├── 2 lokasi simulasi
+    │   ├── Peta cuplikan + 3 lokasi simulasi
     │   └── Lihat semua lokasi → `lokasi.html`
     │
     ├── Form Setor Sampah (`#form-setor`)

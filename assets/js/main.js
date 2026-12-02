@@ -162,19 +162,19 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ---------- Cuplikan bank sampah (versi lengkap: lokasi.html) ---------- */
-  $('#locationPreview').innerHTML = data.dropPoints.slice(0, 2).map(x => `
-    <div class="col-md-6">
-      <article class="location-card is-preview">
-        <span class="loc-num" aria-hidden="true">${x.number}</span>
-        <div>
-          <h3>${x.name}</h3>
-          <div class="loc-tags">${x.acceptedWasteTypes.map(t => `<span>${t}</span>`).join('')}</div>
-          <p class="loc-meta">${ICON_PIN}<span>${x.address}</span></p>
-          <p class="loc-meta">${ICON_CLOCK}<span>${x.operatingHours}</span></p>
-        </div>
-        <a class="loc-go" href="${x.mapsUrl}" target="_blank" rel="noopener" aria-label="Buka ${x.name} di Google Maps">${ICON_ARROW}</a>
-      </article>
-    </div>`).join('');
+  $('#locationPreview').innerHTML = data.dropPoints.slice(0, 3).map(x => `
+    <article class="location-card is-preview">
+      <span class="loc-num" aria-hidden="true">${x.number}</span>
+      <div>
+        <h3>${x.name}</h3>
+        <p class="loc-meta">${ICON_PIN}<span>${x.address}</span></p>
+        <div class="loc-tags">${x.acceptedWasteTypes.map(t => `<span>${t}</span>`).join('')}</div>
+      </div>
+      <a class="loc-go" href="${x.mapsUrl}" target="_blank" rel="noopener" aria-label="Buka ${x.name} di Google Maps">${ICON_ARROW}</a>
+    </article>`).join('');
+  // Pin di peta cuplikan hanya hiasan (seluruh peta adalah tautan)
+  $('#previewPins').innerHTML = data.dropPoints.map(x => `
+    <span class="map-pin" style="top:${x.pinPosition.top};left:${x.pinPosition.left}"><span>${x.number}</span></span>`).join('');
 
   /* ---------- Form setor sampah ---------- */
   const form = $('#depositForm');
