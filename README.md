@@ -1,20 +1,20 @@
 # LokaKarya
 
-Landing page LokaKarya merupakan platform ekonomi sirkular yang memperkenalkan produk kerajinan hasil daur ulang dari UMKM lokal dan membantu pengguna menemukan bank sampah terdekat. Website ini dirancang untuk meningkatkan kesadaran masyarakat terhadap pengelolaan sampah sekaligus mendukung perkembangan UMKM melalui pemanfaatan bahan daur ulang.
+LokaKarya merupakan platform ekonomi sirkular yang memperkenalkan produk kerajinan hasil daur ulang dari UMKM lokal dan membantu pengguna menemukan bank sampah terdekat. Website ini dirancang untuk meningkatkan kesadaran masyarakat terhadap pengelolaan sampah sekaligus mendukung perkembangan UMKM melalui pemanfaatan bahan daur ulang.
 
 ## Tentang Proyek
 
 LokaKarya menggabungkan dua kebutuhan dalam satu pengalaman:
 
-- **E-Commerce Showroom:** Katalog produk daur ulang UMKM dengan informasi bahan, harga simulasi, dan tautan pembelian eksternal.
-- **Direktori Bank Sampah:** Preview lokasi penyetoran dengan pencarian, filter jenis sampah, alamat, jam operasional, marker peta, dan tautan Google Maps simulasi.
+- **E-Commerce Showroom:** Katalog produk daur ulang UMKM dengan informasi bahan, harga simulasi, dan pembelian langsung ke penjual lewat WhatsApp.
+- **Direktori Bank Sampah:** Lokasi penyetoran dengan pencarian, filter jenis sampah, alamat, jam operasional, marker peta, dan tautan Google Maps simulasi.
 
 Proyek ini mendukung tujuan Sustainable Development Goals (SDGs), yaitu:
 
 - **SDG 8 – Decent Work and Economic Growth:** Mendukung perkembangan UMKM lokal melalui pengenalan dan promosi produk kerajinan daur ulang.
 - **SDG 12 – Responsible Consumption and Production:** Mendorong konsumsi dan produksi yang bertanggung jawab melalui pemanfaatan kembali bahan bekas.
 
-Landing page ini merupakan implementasi Phase 1. Semua produk, harga, alamat, jam operasional, kontak, dan tautan merupakan data simulasi untuk keperluan praktikum.
+Website ini merupakan implementasi Phase 1 dan terdiri dari tiga halaman: beranda, detail produk, dan lokasi bank sampah. Semua produk, harga, alamat, jam operasional, kontak, dan tautan merupakan data simulasi untuk keperluan praktikum.
 
 ## Tujuan Proyek
 
@@ -49,13 +49,13 @@ Beberapa kelebihan yang ditawarkan oleh LokaKarya antara lain:
 
 6. **Informasi yang Terorganisasi**
 
-   Informasi produk, lokasi bank sampah, dan formulir penyetoran disajikan dalam satu landing page dengan navigasi yang terstruktur.
+   Informasi produk, lokasi bank sampah, dan formulir penyetoran disajikan dengan navigasi yang terstruktur.
 
 ## Analisis 5W1H
 
 ### 1. What (Apa)
 
-LokaKarya merupakan website berbasis landing page yang menggabungkan katalog produk kerajinan hasil daur ulang UMKM lokal dengan direktori bank sampah. Website ini menyediakan informasi produk, bahan yang digunakan, harga simulasi, lokasi bank sampah, serta formulir pengajuan penyetoran sampah.
+LokaKarya merupakan website yang menggabungkan katalog produk kerajinan hasil daur ulang UMKM lokal dengan direktori bank sampah. Website ini menyediakan informasi produk, bahan yang digunakan, harga simulasi, lokasi bank sampah, serta formulir pengajuan penyetoran sampah.
 
 ### 2. Who (Siapa)
 
@@ -80,7 +80,7 @@ Website ini dikembangkan karena informasi mengenai produk kerajinan daur ulang d
 
 ### 6. How (Bagaimana)
 
-LokaKarya dikembangkan menggunakan HTML5, CSS3, Bootstrap 5, dan Vanilla JavaScript. Website menggabungkan katalog produk, fitur pencarian dan filter bank sampah, tampilan lokasi melalui marker peta, serta formulir penyetoran sampah. Pengguna dapat menjelajahi informasi yang tersedia melalui navigasi landing page dan menggunakan fitur interaktif yang disediakan.
+LokaKarya dikembangkan menggunakan HTML5, CSS3, Bootstrap 5, dan Vanilla JavaScript. Website menggabungkan katalog produk, fitur pencarian dan filter bank sampah, tampilan lokasi melalui marker peta, serta formulir penyetoran sampah. Pengguna dapat menjelajahi informasi yang tersedia melalui navigasi website dan menggunakan fitur interaktif yang disediakan.
 
 ## Teknologi
 
@@ -88,17 +88,17 @@ LokaKarya dikembangkan menggunakan HTML5, CSS3, Bootstrap 5, dan Vanilla JavaScr
 - CSS3 dengan custom properties dan responsive layout
 - Bootstrap 5 CDN untuk grid dan navbar
 - Vanilla JavaScript untuk rendering data dan interaksi
-- Figma-exported SVG/JPG assets
+- Aset SVG/JPG hasil ekspor Figma, foto produk, dan foto latar dari Unsplash
 
 ## Fitur
 
-- Header floating responsive dengan ikon menu, penanda section aktif, dan menu hamburger di mobile.
+- Navbar melayang yang mengecil dan agak transparan saat di-scroll, dengan penanda menu aktif; di mobile menu hamburger tampil melayang di atas konten.
 - Hero dengan carousel 4 produk daur ulang pilihan yang berganti otomatis (berhenti saat disorot kursor, bisa digeser, dan dikendalikan dengan panah/titik).
 - Benefit cards.
-- Katalog 8 produk simulasi dengan filter kategori dan tombol Muat Lebih Banyak.
-- Halaman detail produk (`produk.html?id=...`) berisi foto, harga, deskripsi, bahan, asal material, penjual, tombol beli, dan rekomendasi produk lainnya.
-- Halaman lokasi bank sampah (`lokasi.html`) berisi 4 lokasi simulasi dengan pencarian, filter material, kartu dan pin peta yang saling sinkron, serta link Google Maps. Landing page menampilkan peta cuplikan dan 3 lokasi.
-- Form setor sampah yang dikirim lewat WhatsApp (nomor simulasi), dengan validasi nama, WhatsApp, jenis sampah, tanggal, lokasi, dan metode setor; lokasi tujuan menyesuaikan jenis sampah.
+- Katalog 8 produk simulasi dengan filter kategori, tombol Beli via WhatsApp, tautan Lihat Detail Produk, dan tombol Muat Lebih Banyak.
+- Halaman detail produk (`produk.html?id=...`) berisi foto, harga, deskripsi, bahan, asal material, penjual, tombol Beli via WhatsApp, dan rekomendasi produk lainnya. Tombol toko marketplace tersembunyi selama `marketplaceUrl` kosong.
+- Halaman lokasi bank sampah (`lokasi.html`) berisi 4 lokasi simulasi dengan pencarian, filter material, kartu dan pin peta yang saling sinkron, tombol "Setor ke sini" (tujuan form langsung terpilih), serta link rute Google Maps. Landing page menampilkan peta cuplikan dan 3 lokasi.
+- Form setor sampah yang dikirim lewat WhatsApp (nomor simulasi), dengan validasi nama, WhatsApp, jenis sampah, tanggal, lokasi, dan metode setor; lokasi tujuan menyesuaikan jenis sampah, dan tanggal di hari tutup ditolak.
 - Setelah dikirim muncul tautan cadangan ke WhatsApp; website tidak menyimpan data.
 - Footer kontak, media sosial, dan label data simulasi.
 
@@ -144,11 +144,12 @@ Bootstrap dan Google Fonts dimuat melalui CDN sehingga koneksi internet diperluk
 - `lokasi.html` — halaman direktori bank sampah.
 - `assets/js/lokasi.js` — pencarian, filter, dan peta di halaman lokasi.
 - `assets/js/navbar.js` — navbar mengecil dan agak transparan saat halaman di-scroll.
-- `assets/img/` — aset visual lokal hasil ekspor Figma.
+- `assets/img/` — aset visual lokal: ekspor Figma, foto produk, dan foto latar.
+- `docs/` — sitemap, flowchart, dan gambar desain.
 
 ## Batasan Phase 1
 
-Belum tersedia backend, database, autentikasi, checkout, pembayaran, atau halaman katalog terpisah. Form setor sampah tidak menyimpan data; isiannya diteruskan lewat WhatsApp ke nomor simulasi.
+Belum tersedia backend, database, autentikasi, keranjang, checkout, pembayaran, atau halaman katalog terpisah. Form setor sampah tidak menyimpan data; isiannya diteruskan lewat WhatsApp ke nomor simulasi.
 
 ## Kredit Foto
 
