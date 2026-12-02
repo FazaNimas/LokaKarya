@@ -3,7 +3,7 @@
  *
  * Satu halaman ini dipakai untuk SEMUA produk.
  * Produk yang ditampilkan ditentukan dari alamat halaman, contohnya:
- *   produk.html?id=prod-1   → menampilkan Tas Anyam Kemasan
+ *   produk.html?id=prod-1   → menampilkan Tas Anyam Plastik
  *   produk.html?id=prod-5   → menampilkan Dompet Perca
  *
  * Data produk diambil dari assets/js/data.js (variabel LOKAKARYA_DATA),
