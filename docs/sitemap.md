@@ -113,7 +113,7 @@ LokaKarya
     ├── Kategori, nama, harga, deskripsi
     ├── Bahan, asal material ("Informasi belum tersedia" bila kosong), penjual
     ├── Beli via WhatsApp → kanal eksternal simulasi
-    ├── Cari di Tokopedia → kanal eksternal simulasi
+    ├── Cari di Tokopedia → toko penjual (tersembunyi: belum ada tautan toko)
     ├── Produk Lainnya (4 produk, kategori yang sama didahulukan)
     ├── Pesan "Produk tidak ditemukan" bila id salah/kosong
     └── Footer
@@ -191,7 +191,6 @@ Landing page tidak memproses transaksi internal. Aksi berikut hanya membuka laya
 | Aksi | Tujuan | Status |
 |---|---|---|
 | Beli via WhatsApp | Kanal WhatsApp UMKM simulasi | Eksternal |
-| Cari di Tokopedia | Hasil pencarian marketplace simulasi | Eksternal |
 | Buka Google Maps | Hasil pencarian lokasi simulasi | Eksternal |
 | Email | Aplikasi email pengguna | Eksternal |
 

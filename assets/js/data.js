@@ -55,6 +55,7 @@ const LOKAKARYA_DATA = {
 
   // Catatan field produk:
   // - description    : deskripsi singkat untuk halaman detail (simulasi).
+  // - marketplaceUrl : tautan toko penjual. Biarkan "" kalau belum ada, tombolnya tersembunyi.
   // - materialOrigin : asal material. Biarkan "" kalau datanya belum ada,
   //                    halaman detail akan menulis "Informasi belum tersedia".
   products: [
@@ -70,7 +71,7 @@ const LOKAKARYA_DATA = {
       sellerName: "Karya Siklus Nusantara (Simulasi)",
       image: "assets/img/products/tas-anyam-kemasan-removebg-preview.png",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Tas Anyam Kemasan (Rp85.000).",
-      marketplaceUrl: "https://www.tokopedia.com/find/tas-anyam-kemasan-kopi"
+      marketplaceUrl: ""
     },
     {
       id: "prod-2",
@@ -84,7 +85,7 @@ const LOKAKARYA_DATA = {
       sellerName: "Hijau Lestari Craft (Simulasi)",
       image: "assets/img/products/pot-botol-gantung-removebg-preview.png",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Pot Botol Gantung (Rp25.000).",
-      marketplaceUrl: "https://www.tokopedia.com/find/pot-botol-gantung-daur-ulang"
+      marketplaceUrl: ""
     },
     {
       id: "prod-3",
@@ -98,7 +99,7 @@ const LOKAKARYA_DATA = {
       sellerName: "Kertas Baru Studio (Simulasi)",
       image: "assets/img/products/buku-catatan-daur-removebg-preview.png",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Buku Catatan Daur (Rp35.000).",
-      marketplaceUrl: "https://www.tokopedia.com/find/buku-catatan-kertas-daur-ulang"
+      marketplaceUrl: ""
     },
     {
       id: "prod-4",
@@ -112,7 +113,7 @@ const LOKAKARYA_DATA = {
       sellerName: "Kardus Kreatif UMKM (Simulasi)",
       image: "assets/img/products/organizer-meja-removebg-preview.png",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Organizer Meja (Rp45.000).",
-      marketplaceUrl: "https://www.tokopedia.com/find/organizer-meja-kardus"
+      marketplaceUrl: ""
     },
     {
       id: "prod-5",
@@ -126,7 +127,7 @@ const LOKAKARYA_DATA = {
       sellerName: "Perca Harapan Bunda (Simulasi)",
       image: "assets/img/products/dompet-perca-removebg-preview.png",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Dompet Perca (Rp40.000).",
-      marketplaceUrl: "https://www.tokopedia.com/find/dompet-kain-perca"
+      marketplaceUrl: ""
     },
     {
       id: "prod-6",
@@ -140,7 +141,7 @@ const LOKAKARYA_DATA = {
       sellerName: "Rajut Mandiri (Simulasi)",
       image: "assets/img/products/keset-kain-rajut-removebg-preview.png",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Keset Kain Rajut (Rp55.000).",
-      marketplaceUrl: "https://www.tokopedia.com/find/keset-kain-rajut"
+      marketplaceUrl: ""
     },
     {
       id: "prod-7",
@@ -154,7 +155,7 @@ const LOKAKARYA_DATA = {
       sellerName: "Anyam Sejahtera (Simulasi)",
       image: "assets/img/products/keranjang-serbaguna-removebg-preview.png",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Keranjang Serbaguna (Rp65.000).",
-      marketplaceUrl: "https://www.tokopedia.com/find/keranjang-anyam-plastik"
+      marketplaceUrl: ""
     },
     {
       id: "prod-8",
@@ -168,7 +169,7 @@ const LOKAKARYA_DATA = {
       sellerName: "Tenun & Perca Lokal (Simulasi)",
       image: "assets/img/products/sarung-bantal-perca.jpg",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Sarung Bantal Perca (Rp60.000).",
-      marketplaceUrl: "https://www.tokopedia.com/find/sarung-bantal-perca"
+      marketplaceUrl: ""
     }
   ],
 
