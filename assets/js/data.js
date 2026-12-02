@@ -68,7 +68,7 @@ const LOKAKARYA_DATA = {
       price: 85000,
       priceFormatted: "Rp85.000",
       sellerName: "Karya Siklus Nusantara (Simulasi)",
-      image: "assets/img/products/tas-anyam-kemasan.jpg",
+      image: "assets/img/products/tas-anyam-kemasan-removebg-preview.png",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Tas Anyam Kemasan (Rp85.000).",
       marketplaceUrl: "https://www.tokopedia.com/find/tas-anyam-kemasan-kopi"
     },
@@ -82,7 +82,7 @@ const LOKAKARYA_DATA = {
       price: 25000,
       priceFormatted: "Rp25.000",
       sellerName: "Hijau Lestari Craft (Simulasi)",
-      image: "assets/img/products/pot-botol-gantung.jpg",
+      image: "assets/img/products/pot-botol-gantung-removebg-preview.png",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Pot Botol Gantung (Rp25.000).",
       marketplaceUrl: "https://www.tokopedia.com/find/pot-botol-gantung-daur-ulang"
     },
@@ -96,7 +96,7 @@ const LOKAKARYA_DATA = {
       price: 35000,
       priceFormatted: "Rp35.000",
       sellerName: "Kertas Baru Studio (Simulasi)",
-      image: "assets/img/products/buku-catatan-daur.jpg",
+      image: "assets/img/products/buku-catatan-daur-removebg-preview.png",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Buku Catatan Daur (Rp35.000).",
       marketplaceUrl: "https://www.tokopedia.com/find/buku-catatan-kertas-daur-ulang"
     },
@@ -110,7 +110,7 @@ const LOKAKARYA_DATA = {
       price: 45000,
       priceFormatted: "Rp45.000",
       sellerName: "Kardus Kreatif UMKM (Simulasi)",
-      image: "assets/img/products/organizer-meja.jpg",
+      image: "assets/img/products/organizer-meja-removebg-preview.png",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Organizer Meja (Rp45.000).",
       marketplaceUrl: "https://www.tokopedia.com/find/organizer-meja-kardus"
     },
@@ -124,7 +124,7 @@ const LOKAKARYA_DATA = {
       price: 40000,
       priceFormatted: "Rp40.000",
       sellerName: "Perca Harapan Bunda (Simulasi)",
-      image: "assets/img/products/dompet-perca.jpg",
+      image: "assets/img/products/dompet-perca-removebg-preview.png",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Dompet Perca (Rp40.000).",
       marketplaceUrl: "https://www.tokopedia.com/find/dompet-kain-perca"
     },
@@ -138,7 +138,7 @@ const LOKAKARYA_DATA = {
       price: 55000,
       priceFormatted: "Rp55.000",
       sellerName: "Rajut Mandiri (Simulasi)",
-      image: "assets/img/products/keset-kain-rajut.jpg",
+      image: "assets/img/products/keset-kain-rajut-removebg-preview.png",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Keset Kain Rajut (Rp55.000).",
       marketplaceUrl: "https://www.tokopedia.com/find/keset-kain-rajut"
     },
@@ -152,7 +152,7 @@ const LOKAKARYA_DATA = {
       price: 65000,
       priceFormatted: "Rp65.000",
       sellerName: "Anyam Sejahtera (Simulasi)",
-      image: "assets/img/products/keranjang-serbaguna.jpg",
+      image: "assets/img/products/keranjang-serbaguna-removebg-preview.png",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Keranjang Serbaguna (Rp65.000).",
       marketplaceUrl: "https://www.tokopedia.com/find/keranjang-anyam-plastik"
     },
