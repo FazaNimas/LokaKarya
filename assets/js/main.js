@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const ICON_PIN = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
   const ICON_CLOCK = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-  const ICON_ARROW = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const ICON_ARROW = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
   /* ---------- Manfaat ---------- */
   $('#benefits').innerHTML = data.benefits.map(b => `
@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <h3>${p.name}</h3>
             <span class="hero-price">${p.priceFormatted.replace('Rp', 'Rp ')}</span>
           </div>
-          <a href="#katalog-produk" data-category="${p.category}">Lihat di katalog</a>
+          <a href="produk.html?id=${p.id}">Lihat produk</a>
         </div>
       </div>
     </div>`).join('');
@@ -155,12 +155,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   renderProducts({ silent: true });
 
-  // Tombol "Lihat di katalog" di carousel ikut menyaring katalog ke kategori produk itu.
-  heroSlides.addEventListener('click', e => {
-    const link = e.target.closest('a[data-category]');
-    if (link) setCategory(link.dataset.category);
-  });
-
   /* ---------- Cuplikan bank sampah (versi lengkap: lokasi.html) ---------- */
   $('#locationPreview').innerHTML = data.dropPoints.slice(0, 3).map(x => `
     <article class="location-card is-preview">
@@ -170,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <p class="loc-meta">${ICON_PIN}<span>${x.address}</span></p>
         <div class="loc-tags">${x.acceptedWasteTypes.map(t => `<span>${t}</span>`).join('')}</div>
       </div>
-      <a class="loc-go" href="${x.mapsUrl}" target="_blank" rel="noopener" aria-label="Buka ${x.name} di Google Maps">${ICON_ARROW}</a>
+      <a class="loc-go" href="${x.mapsUrl}" target="_blank" rel="noopener" aria-label="Rute ke ${x.name} di Google Maps">Rute ${ICON_ARROW}</a>
     </article>`).join('');
   // Pin di peta cuplikan hanya hiasan (seluruh peta adalah tautan)
   $('#previewPins').innerHTML = data.dropPoints.map(x => `
@@ -199,6 +193,10 @@ document.addEventListener('DOMContentLoaded', () => {
   wasteSelect.addEventListener('change', renderDestinations);
   renderDestinations();
 
+  // Datang dari tombol "Setor ke sini" di halaman lokasi: tujuan langsung terpilih.
+  const tujuan = new URLSearchParams(location.search).get('tujuan');
+  if (data.dropPoints.some(x => x.id === tujuan)) destSelect.value = tujuan;
+
   // Nomor WhatsApp boleh diketik dengan spasi, tanda hubung, titik, atau kurung (mis. "0812 3456 7890");
   // dibersihkan dulu sebelum dicocokkan dengan pola di atribut pattern.
   const phoneInput = $('#whatsapp');
@@ -219,11 +217,24 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    // Pendaftaran dikirim sebagai pesan WhatsApp; website tidak menyimpan data.
+    const pesan = [
+      'Halo LokaKarya, saya ingin setor sampah.',
+      'Nama: ' + $('#fullName').value.trim(),
+      'No. WhatsApp: ' + phoneInput.value,
+      'Jenis sampah: ' + wasteSelect.value,
+      'Tanggal: ' + dateInput.value,
+      'Lokasi tujuan: ' + destSelect.options[destSelect.selectedIndex].text,
+      'Metode: ' + $('input[name="method"]:checked').value,
+      'Catatan: ' + ($('#notes').value.trim() || '-')
+    ].join('\n');
+    const url = waLink(pesan);
+    window.open(url, '_blank', 'noopener');
+
     status.classList.add('success');
-    status.textContent = 'Pendaftaran simulasi diterima. Pengelola akan menghubungi Anda melalui WhatsApp untuk konfirmasi jadwal dan ketersediaan penjemputan.';
-    form.reset();
-    form.classList.remove('was-validated');
-    renderDestinations();
+    // Tautan cadangan kalau tab baru diblokir browser
+    status.innerHTML = 'Lanjutkan di WhatsApp, lalu tekan kirim. <a target="_blank" rel="noopener">Buka WhatsApp</a>';
+    $('a', status).href = url;
   });
 
   /* ---------- Navigasi: tanda section aktif ---------- */

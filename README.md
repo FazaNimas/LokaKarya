@@ -98,8 +98,8 @@ LokaKarya dikembangkan menggunakan HTML5, CSS3, Bootstrap 5, dan Vanilla JavaScr
 - Katalog 8 produk simulasi dengan filter kategori dan tombol Muat Lebih Banyak.
 - Halaman detail produk (`produk.html?id=...`) berisi foto, harga, deskripsi, bahan, asal material, penjual, tombol beli, dan rekomendasi produk lainnya.
 - Halaman lokasi bank sampah (`lokasi.html`) berisi 4 lokasi simulasi dengan pencarian, filter material, kartu dan pin peta yang saling sinkron, serta link Google Maps. Landing page menampilkan peta cuplikan dan 3 lokasi.
-- Form setor sampah simulasi dengan validasi nama, WhatsApp, jenis sampah, tanggal, lokasi, dan metode setor; lokasi tujuan menyesuaikan jenis sampah.
-- Success state form yang membedakan pengajuan simulasi dari konfirmasi jadwal.
+- Form setor sampah yang dikirim lewat WhatsApp (nomor simulasi), dengan validasi nama, WhatsApp, jenis sampah, tanggal, lokasi, dan metode setor; lokasi tujuan menyesuaikan jenis sampah.
+- Setelah dikirim muncul tautan cadangan ke WhatsApp; website tidak menyimpan data.
 - Footer kontak, media sosial, dan label data simulasi.
 
 ## Sitemap
@@ -141,4 +141,4 @@ Bootstrap dan Google Fonts dimuat melalui CDN sehingga koneksi internet diperluk
 
 ## Batasan Phase 1
 
-Belum tersedia backend, database, autentikasi, checkout, pembayaran, atau halaman katalog terpisah. Form setor sampah hanya merupakan simulasi frontend.
+Belum tersedia backend, database, autentikasi, checkout, pembayaran, atau halaman katalog terpisah. Form setor sampah tidak menyimpan data; isiannya diteruskan lewat WhatsApp ke nomor simulasi.

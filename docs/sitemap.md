@@ -34,7 +34,7 @@ LokaKarya
     │   ├── Label data simulasi
     │   └── Carousel 4 produk pilihan (ganti otomatis tiap 4 detik)
     │       ├── Foto, kategori, nama, dan harga produk
-    │       ├── Lihat di katalog → `#katalog-produk` (tersaring ke kategori produk)
+    │       ├── Lihat produk → `produk.html?id=`
     │       └── Kontrol: panah dan titik indikator
     │
     ├── Manfaat LokaKarya (`#manfaat`)
@@ -64,7 +64,7 @@ LokaKarya
     │   └── Lihat semua lokasi → `lokasi.html`
     │
     ├── Form Setor Sampah (`#form-setor`)
-    │   ├── Judul dan keterangan simulasi
+    │   ├── Judul dan keterangan (dikirim lewat WhatsApp)
     │   ├── Nama lengkap
     │   ├── Nomor WhatsApp
     │   ├── Jenis sampah
@@ -78,8 +78,8 @@ LokaKarya
     │   │   ├── Field wajib tidak boleh kosong
     │   │   ├── Nomor WhatsApp harus valid (spasi/tanda hubung dibersihkan otomatis)
     │   │   └── Tanggal tidak boleh lewat (zona waktu lokal)
-    │   ├── Kirim Pendaftaran
-    │   ├── Success state pengajuan simulasi
+    │   ├── Kirim lewat WhatsApp (pesan berisi ringkasan isian)
+    │   ├── Pesan lanjutkan di WhatsApp + tautan cadangan
     │   └── Panel manfaat dan panduan sebelum setor
     │
     └── Footer (`#kontak`)

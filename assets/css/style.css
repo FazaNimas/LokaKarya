@@ -741,14 +741,11 @@ a {
     background-color: var(--bg)
 }
 
-.chip-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+.directory-toolbar .chip-group {
     margin: 0
 }
 
-.chip {
+.directory-toolbar .chip {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -763,7 +760,7 @@ a {
     transition: background-color .2s, color .2s, border-color .2s
 }
 
-.chip:hover {
+.directory-toolbar .chip:hover {
     border-color: var(--forest)
 }
 
@@ -887,11 +884,15 @@ a {
 }
 
 .loc-go {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--r-pill);
+    font-size: .8125rem;
+    font-weight: 600;
+    text-decoration: none;
     border: 1px solid var(--soft-green);
     color: var(--forest);
     transition: background-color .2s, color .2s
@@ -1649,4 +1650,14 @@ a.product-media {
 .map-teaser span.map-pin {
     display: grid;
     place-items: center
+}
+
+/* Dua tombol kartu info sebaris, supaya kartu tidak menutupi pin */
+.map-info .btn {
+    width: calc(50% - 4px);
+    padding-inline: 8px
+}
+
+.map-info .btn+.btn {
+    margin-left: 8px
 }

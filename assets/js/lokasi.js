@@ -6,7 +6,7 @@
 // Ikon kecil, sama dengan yang dipakai di landing page
 const IKON_PIN = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
 const IKON_JAM = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-const IKON_PANAH = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const IKON_PANAH = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
 // Lokasi yang sedang dipilih (ditandai di daftar, pin, dan kartu info)
 let idTerpilih = null;
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     const kartu = event.target.closest('.location-card');
     if (kartu) {
-      pilihLokasi(kartu.dataset.id);
+      pilihDariDaftar(kartu.dataset.id);
     }
   });
 
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const kartu = event.target;
     if (kartu.classList.contains('location-card') && (event.key === 'Enter' || event.key === ' ')) {
       event.preventDefault();
-      pilihLokasi(kartu.dataset.id);
+      pilihDariDaftar(kartu.dataset.id);
     }
   });
 
@@ -53,8 +53,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const pin = event.target.closest('.map-pin');
     if (pin) {
       pilihLokasi(pin.dataset.id);
-      daftar.querySelector('.location-card[data-id="' + pin.dataset.id + '"]')
-        .scrollIntoView({ block: 'nearest' });
+      // Di layar kecil peta ada di atas daftar, jadi tidak perlu menggulir ke kartu
+      if (!layarKecil()) {
+        daftar.querySelector('.location-card[data-id="' + pin.dataset.id + '"]')
+          .scrollIntoView({ block: 'nearest' });
+      }
     }
   });
 
@@ -70,6 +73,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
   tampilkanLokasi();
 });
+
+// Sama dengan batas "lg" Bootstrap: peta dan daftar bertumpuk
+function layarKecil() {
+  return window.matchMedia('(max-width: 991.98px)').matches;
+}
+
+// Pilih dari daftar; di layar kecil gulir ke peta supaya hasilnya kelihatan
+function pilihDariDaftar(id) {
+  pilihLokasi(id);
+  if (layarKecil()) {
+    document.querySelector('.map-wrap').scrollIntoView({ block: 'start' });
+  }
+}
 
 // Ambil lokasi yang cocok dengan kata kunci dan jenis sampah
 function saringLokasi(daftarLokasi, kataKunci, jenis) {
@@ -138,7 +154,7 @@ function buatKartu(lokasi) {
     '<p class="loc-meta">' + IKON_JAM + '<span>' + lokasi.operatingHours + '</span></p>' +
     '</div>' +
     '<a class="loc-go" href="' + lokasi.mapsUrl + '" target="_blank" rel="noopener" ' +
-    'aria-label="Buka ' + lokasi.name + ' di Google Maps">' + IKON_PANAH + '</a>' +
+    'aria-label="Rute ke ' + lokasi.name + ' di Google Maps">Rute ' + IKON_PANAH + '</a>' +
     '</article>';
 }
 
@@ -173,7 +189,8 @@ function pilihLokasi(id) {
       info.innerHTML = '<h3>' + lokasi.name + '</h3>' +
         '<p>' + lokasi.operatingHours + '</p>' +
         '<p>' + lokasi.address + '</p>' +
-        '<a class="btn btn-primary btn-sm" href="' + lokasi.mapsUrl + '" target="_blank" rel="noopener">Petunjuk arah</a>';
+        '<a class="btn btn-primary btn-sm" href="index.html?tujuan=' + lokasi.id + '#form-setor">Setor ke sini</a>' +
+        '<a class="btn btn-outline-primary btn-sm" href="' + lokasi.mapsUrl + '" target="_blank" rel="noopener">Petunjuk arah</a>';
       info.hidden = false;
     }
   }
