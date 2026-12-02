@@ -92,6 +92,17 @@ a {
     outline-offset: 2px
 }
 
+/* Bootstrap menghapus outline tombol, jadi dipasang lagi */
+.btn:focus-visible {
+    outline: 3px solid var(--olive);
+    outline-offset: 2px
+}
+
+/* Di latar gelap pakai lime supaya terlihat */
+.site-footer :focus-visible {
+    outline-color: var(--lime)
+}
+
 .skip-link {
     position: absolute;
     left: 16px;
@@ -528,12 +539,6 @@ a {
     border-radius: var(--r-lg);
     padding: 18px 20px;
     box-shadow: var(--shadow-sm);
-    transition: transform .25s var(--ease), box-shadow .25s var(--ease)
-}
-
-.benefit-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md)
 }
 
 .benefit-icon {
@@ -669,9 +674,9 @@ a {
 .btn-wa {
     margin-top: auto;
     width: 100%;
-    background: var(--sage);
-    border: 1px solid var(--sage);
-    color: var(--forest);
+    background: var(--forest);
+    border: 1px solid var(--forest);
+    color: #fff;
     border-radius: var(--r-sm);
     font-size: .8125rem;
     min-height: 40px;
@@ -680,8 +685,8 @@ a {
 
 .btn-wa:hover,
 .btn-wa:focus-visible {
-    background: var(--forest);
-    border-color: var(--forest);
+    background: var(--deep);
+    border-color: var(--deep);
     color: #fff
 }
 
@@ -1506,6 +1511,11 @@ a.product-media {
 /* ---------- Halaman lokasi bank sampah ---------- */
 .location-card.is-preview {
     cursor: default
+}
+
+.location-card.is-preview:hover {
+    border-color: var(--soft-green);
+    box-shadow: none
 }
 
 /* Peta cuplikan di beranda */

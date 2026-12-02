@@ -190,12 +190,35 @@ document.addEventListener('DOMContentLoaded', () => {
       list.map(x => `<option value="${x.id}">${x.name}</option>`).join('');
     if (list.some(x => x.id === previous)) destSelect.value = previous;
   }
-  wasteSelect.addEventListener('change', renderDestinations);
+  // Tanggal harus jatuh di hari buka lokasi tujuan; jam bukanya ditampilkan di bawah pilihan.
+  const destHelp = $('#destination-help');
+  const dateError = $('#depositDate-err');
+  const destHelpAwal = destHelp.textContent;
+
+  function cekJadwal() {
+    const lokasi = data.dropPoints.find(x => x.id === destSelect.value);
+    let tutup = false;
+    if (lokasi && dateInput.value) {
+      const hari = new Date(dateInput.value + 'T00:00').getDay();
+      tutup = !lokasi.openDays.includes(hari);
+    }
+    destHelp.textContent = lokasi ? 'Jam buka: ' + lokasi.operatingHours : destHelpAwal;
+    dateInput.setCustomValidity(tutup ? 'Lokasi tutup pada hari itu.' : '');
+    dateInput.classList.toggle('is-invalid', tutup);
+    dateError.textContent = tutup
+      ? lokasi.name + ' tutup pada hari itu. Buka ' + lokasi.operatingHours + '.'
+      : 'Pilih tanggal hari ini atau setelahnya.';
+  }
+  dateInput.addEventListener('change', cekJadwal);
+  destSelect.addEventListener('change', cekJadwal);
+
+  wasteSelect.addEventListener('change', () => { renderDestinations(); cekJadwal(); });
   renderDestinations();
 
   // Datang dari tombol "Setor ke sini" di halaman lokasi: tujuan langsung terpilih.
   const tujuan = new URLSearchParams(location.search).get('tujuan');
   if (data.dropPoints.some(x => x.id === tujuan)) destSelect.value = tujuan;
+  cekJadwal();
 
   // Nomor WhatsApp boleh diketik dengan spasi, tanda hubung, titik, atau kurung (mis. "0812 3456 7890");
   // dibersihkan dulu sebelum dicocokkan dengan pola di atribut pattern.

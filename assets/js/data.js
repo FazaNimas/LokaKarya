@@ -179,6 +179,7 @@ const LOKAKARYA_DATA = {
       name: "Bank Sampah Melati",
       address: "Jl. Kartini No. 12, Kec. Sukmajaya (Simulasi)",
       operatingHours: "Senin–Sabtu, 08.00–15.00 WIB",
+      openDays: [1, 2, 3, 4, 5, 6],
       acceptedWasteTypes: ["Plastik", "Kertas/Kardus"],
       pinPosition: { top: "28%", left: "30%" },
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bank+Sampah+Melati+Sukmajaya"
@@ -189,6 +190,7 @@ const LOKAKARYA_DATA = {
       name: "Bank Sampah Berkah",
       address: "Jl. Kenanga No. 8, Sukamaju (Simulasi)",
       operatingHours: "Senin–Jumat, 09.00–16.00 WIB",
+      openDays: [1, 2, 3, 4, 5],
       acceptedWasteTypes: ["Plastik", "Tekstil/Kain"],
       pinPosition: { top: "52%", left: "58%" },
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bank+Sampah+Berkah+Sukamaju"
@@ -199,6 +201,7 @@ const LOKAKARYA_DATA = {
       name: "Bank Sampah Lestari",
       address: "Jl. Anggrek No. 21, Sukamaju (Simulasi)",
       operatingHours: "Selasa–Minggu, 08.00–14.00 WIB",
+      openDays: [2, 3, 4, 5, 6, 0],
       acceptedWasteTypes: ["Kertas/Kardus", "Tekstil/Kain"],
       pinPosition: { top: "36%", left: "74%" },
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bank+Sampah+Lestari+Sukamaju"
@@ -209,6 +212,7 @@ const LOKAKARYA_DATA = {
       name: "Bank Sampah Harapan",
       address: "Jl. Mawar No. 5, Sukamaju (Simulasi)",
       operatingHours: "Senin–Sabtu, 08.00–16.00 WIB",
+      openDays: [1, 2, 3, 4, 5, 6],
       acceptedWasteTypes: ["Plastik", "Kertas/Kardus", "Tekstil/Kain"],
       pinPosition: { top: "68%", left: "38%" },
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bank+Sampah+Harapan+Sukamaju"
