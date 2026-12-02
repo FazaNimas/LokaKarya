@@ -39,15 +39,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // Kartu juga bisa dipilih dengan keyboard (Enter atau spasi)
-  daftar.addEventListener('keydown', function (event) {
-    const kartu = event.target;
-    if (kartu.classList.contains('location-card') && (event.key === 'Enter' || event.key === ' ')) {
-      event.preventDefault();
-      pilihDariDaftar(kartu.dataset.id);
-    }
-  });
-
   // Klik pin di peta: pilih lokasi dan gulir ke kartunya
   lapisanPin.addEventListener('click', function (event) {
     const pin = event.target.closest('.map-pin');
@@ -145,10 +136,11 @@ function buatKartu(lokasi) {
   for (let i = 0; i < lokasi.acceptedWasteTypes.length; i++) {
     jenis += '<span>' + lokasi.acceptedWasteTypes[i] + '</span>';
   }
-  return '<article class="location-card" tabindex="0" data-id="' + lokasi.id + '">' +
+  return '<article class="location-card" data-id="' + lokasi.id + '">' +
     '<span class="loc-num" aria-hidden="true">' + lokasi.number + '</span>' +
     '<div>' +
-    '<h3><span class="visually-hidden">Lokasi ' + lokasi.number + ': </span>' + lokasi.name + '</h3>' +
+    '<h3><button type="button" class="loc-name" aria-pressed="false">' +
+    '<span class="visually-hidden">Pilih lokasi ' + lokasi.number + ': </span>' + lokasi.name + '</button></h3>' +
     '<div class="loc-tags">' + jenis + '</div>' +
     '<p class="loc-meta">' + IKON_PIN + '<span>' + lokasi.address + '</span></p>' +
     '<p class="loc-meta">' + IKON_JAM + '<span>' + lokasi.operatingHours + '</span></p>' +
@@ -171,7 +163,9 @@ function pilihLokasi(id) {
 
   const semuaKartu = document.querySelectorAll('.location-card');
   for (let i = 0; i < semuaKartu.length; i++) {
-    semuaKartu[i].classList.toggle('active', semuaKartu[i].dataset.id === id);
+    const terpilih = semuaKartu[i].dataset.id === id;
+    semuaKartu[i].classList.toggle('active', terpilih);
+    semuaKartu[i].querySelector('.loc-name').setAttribute('aria-pressed', terpilih);
   }
 
   const semuaPin = document.querySelectorAll('.map-pin');

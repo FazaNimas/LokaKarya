@@ -7,18 +7,12 @@ const LOKAKARYA_DATA = {
   meta: {
     brandName: "LokaKarya",
     domain: "LokaKarya.id",
-    isSimulation: true,
     simulationNotice: "Data simulasi untuk praktikum",
     contact: {
       email: "halo@lokakarya.id",
       whatsappDisplay: "+62 812 0000 2026",
       whatsappNumber: "6281200002026",
       address: "Jl. Daur Ulang No. 10, Depok (Simulasi)"
-    },
-    authConfig: {
-      requireAuthForDeposit: false,
-      isAuthenticated: false,
-      loginUrl: "#form-setor"
     }
   },
 
@@ -26,10 +20,10 @@ const LOKAKARYA_DATA = {
   heroProductIds: ["prod-2", "prod-4", "prod-5", "prod-7"],
 
   categories: [
-    { id: "all", name: "Semua", slug: "Semua" },
-    { id: "plastik", name: "Plastik", slug: "Plastik" },
-    { id: "kertas-kardus", name: "Kertas/Kardus", slug: "Kertas/Kardus" },
-    { id: "tekstil-kain", name: "Tekstil/Kain", slug: "Tekstil/Kain" }
+    { id: "all", name: "Semua" },
+    { id: "plastik", name: "Plastik" },
+    { id: "kertas-kardus", name: "Kertas/Kardus" },
+    { id: "tekstil-kain", name: "Tekstil/Kain" }
   ],
 
   benefits: [
@@ -58,6 +52,8 @@ const LOKAKARYA_DATA = {
   // - marketplaceUrl : tautan toko penjual. Biarkan "" kalau belum ada, tombolnya tersembunyi.
   // - materialOrigin : asal material. Biarkan "" kalau datanya belum ada,
   //                    halaman detail akan menulis "Informasi belum tersedia".
+  // PENTING: "price" dan "priceFormatted" harus diubah bersamaan
+  // (begitu juga harga di "whatsappText").
   products: [
     {
       id: "prod-1",
@@ -173,6 +169,7 @@ const LOKAKARYA_DATA = {
     }
   ],
 
+  // PENTING: "openDays" (0 = Minggu) harus sama dengan hari di "operatingHours".
   dropPoints: [
     {
       id: "loc-1",

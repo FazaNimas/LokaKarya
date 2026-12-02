@@ -1886,3 +1886,19 @@ a.product-media {
         font-size: .75rem
     }
 }
+
+/* Nama lokasi adalah tombol (untuk keyboard dan pembaca layar), tampil seperti judul biasa */
+.loc-name {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer
+}
+
+.loc-name:focus-visible {
+    outline: 3px solid var(--olive);
+    outline-offset: 2px
+}
