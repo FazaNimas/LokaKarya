@@ -161,91 +161,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (link) setCategory(link.dataset.category);
   });
 
-  /* ---------- Direktori bank sampah ---------- */
-  const locationList = $('#locations');
-  const pinLayer = $('#mapPins');
-  const searchInput = $('#locationSearch');
-  const typeFilter = $('#locationFilter');
-  let activeLocationId = null;
-
-  function setActiveLocation(id) {
-    activeLocationId = id;
-    $$('.location-card', locationList).forEach(card => card.classList.toggle('active', card.dataset.id === id));
-    $$('.map-pin', pinLayer).forEach(pin => {
-      const on = pin.dataset.id === id;
-      pin.classList.toggle('active', on);
-      pin.setAttribute('aria-pressed', on);
-    });
-  }
-
-  function renderLocations() {
-    const query = searchInput.value.trim().toLowerCase();
-    const type = typeFilter.value;
-    const list = data.dropPoints.filter(x =>
-      (!query || `${x.name} ${x.address}`.toLowerCase().includes(query)) &&
-      (!type || x.acceptedWasteTypes.includes(type)));
-
-    $('#locationCount').textContent = `${list.length} lokasi ditemukan`;
-
-    locationList.innerHTML = list.length ? list.map(x => `
-      <article class="location-card" tabindex="0" data-id="${x.id}">
+  /* ---------- Cuplikan bank sampah (versi lengkap: lokasi.html) ---------- */
+  $('#locationPreview').innerHTML = data.dropPoints.slice(0, 2).map(x => `
+    <div class="col-md-6">
+      <article class="location-card is-preview">
         <span class="loc-num" aria-hidden="true">${x.number}</span>
         <div>
-          <h4><span class="visually-hidden">Lokasi ${x.number}: </span>${x.name}</h4>
+          <h3>${x.name}</h3>
           <div class="loc-tags">${x.acceptedWasteTypes.map(t => `<span>${t}</span>`).join('')}</div>
           <p class="loc-meta">${ICON_PIN}<span>${x.address}</span></p>
           <p class="loc-meta">${ICON_CLOCK}<span>${x.operatingHours}</span></p>
         </div>
         <a class="loc-go" href="${x.mapsUrl}" target="_blank" rel="noopener" aria-label="Buka ${x.name} di Google Maps">${ICON_ARROW}</a>
-      </article>`).join('') : `
-      <div class="empty-state">
-        <p>Lokasi tidak ditemukan. Coba ubah kata kunci atau filter.</p>
-        <button type="button" class="btn btn-outline-primary" data-reset-locations>Hapus pencarian &amp; filter</button>
-      </div>`;
-
-    pinLayer.innerHTML = list.map(x => `
-      <button type="button" class="map-pin" data-id="${x.id}" style="top:${x.pinPosition.top};left:${x.pinPosition.left}"
-        aria-label="Pilih ${x.name}" aria-pressed="false"><span>${x.number}</span></button>`).join('');
-
-    setActiveLocation(activeLocationId);
-  }
-
-  searchInput.addEventListener('input', renderLocations);
-  typeFilter.addEventListener('change', renderLocations);
-
-  locationList.addEventListener('click', e => {
-    if (e.target.closest('[data-reset-locations]')) {
-      searchInput.value = '';
-      typeFilter.value = '';
-      renderLocations();
-      searchInput.focus();
-      return;
-    }
-    if (e.target.closest('a')) return;
-    const card = e.target.closest('.location-card');
-    if (card) setActiveLocation(card.dataset.id);
-  });
-  locationList.addEventListener('keydown', e => {
-    const card = e.target.closest('.location-card');
-    if (card && e.target === card && (e.key === 'Enter' || e.key === ' ')) {
-      e.preventDefault();
-      setActiveLocation(card.dataset.id);
-    }
-  });
-  pinLayer.addEventListener('click', e => {
-    const pin = e.target.closest('.map-pin');
-    if (!pin) return;
-    setActiveLocation(pin.dataset.id);
-    $(`.location-card[data-id="${pin.dataset.id}"]`, locationList)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  });
-
-  // Fallback peta: daftar tetap bisa dipakai bila gambar peta gagal dimuat.
-  const mapImg = $('.map-box > img');
-  const markMapBroken = () => $('.map-box').classList.add('is-broken');
-  mapImg.addEventListener('error', markMapBroken);
-  if (mapImg.complete && mapImg.naturalWidth === 0) markMapBroken();
-
-  renderLocations();
+      </article>
+    </div>`).join('');
 
   /* ---------- Form setor sampah ---------- */
   const form = $('#depositForm');
@@ -299,11 +228,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- Navigasi: tanda section aktif ---------- */
   const navLinks = $$('.nav-links .nav-link');
-  const sections = navLinks.map(link => $(link.getAttribute('href'))).filter(Boolean);
+  const targetOf = link => link.dataset.section || link.getAttribute('href');
+  const sections = navLinks.map(link => $(targetOf(link))).filter(Boolean);
 
   function markActive(id) {
     navLinks.forEach(link => {
-      const on = link.getAttribute('href') === `#${id}`;
+      const on = targetOf(link) === `#${id}`;
       link.classList.toggle('active', on);
       if (on) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -327,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ---------- Animasi masuk ringan ---------- */
-  const revealTargets = $$('.benefit-card, .section-heading, .map-box, .benefit-panel');
+  const revealTargets = $$('.benefit-card, .section-heading, .benefit-panel');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const revealObserver = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
