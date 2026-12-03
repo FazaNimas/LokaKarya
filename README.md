@@ -2,6 +2,29 @@
 
 LokaKarya merupakan platform ekonomi sirkular yang memperkenalkan produk kerajinan hasil daur ulang dari UMKM lokal dan membantu pengguna menemukan bank sampah terdekat. Website ini dirancang untuk meningkatkan kesadaran masyarakat terhadap pengelolaan sampah sekaligus mendukung perkembangan UMKM melalui pemanfaatan bahan daur ulang.
 
+## Data Pendukung
+
+Pengembangan LokaKarya didasarkan pada kondisi pengelolaan sampah di Indonesia yang masih memerlukan perhatian. Berdasarkan dashboard Sistem Informasi Pengelolaan Sampah Nasional (SIPSN) dengan keterangan data terverifikasi update 2026, tercatat:
+
+| Indikator | Jumlah |
+|---|---:|
+| Sampah terkelola | 35.591 ton/hari |
+| Sampah belum terkelola | 108.567 ton/hari |
+| Total | 144.158 ton/hari |
+
+Data tersebut menunjukkan bahwa pengelolaan sampah masih menghadapi tantangan, sehingga diperlukan upaya untuk meningkatkan kesadaran masyarakat terhadap pemilahan, pengurangan, dan pemanfaatan kembali sampah.
+
+Selain itu, berbagai jenis material seperti plastik, kertas, logam, dan kaca memiliki potensi untuk dimanfaatkan kembali melalui proses daur ulang. Pemanfaatan material tersebut juga dapat mendukung pengembangan produk kreatif dan peluang ekonomi bagi UMKM lokal.
+
+Keberadaan bank sampah menjadi salah satu bagian dari upaya pengelolaan sampah berbasis masyarakat. Oleh karena itu, akses terhadap informasi produk daur ulang dan lokasi bank sampah menjadi hal yang relevan untuk diperkenalkan melalui LokaKarya.
+
+**Sumber Data:**
+- [SIPSN – Portal Data Terverifikasi](https://sampahnasional.kemenlh.go.id/portal)
+- [SIPSN – Data Komposisi Sampah](https://sampahnasional.kemenlh.go.id/portal-indikatif/data/komposisi-sampah)
+- [SIMBA – Sistem Informasi Manajemen Bank Sampah](https://simba.kemenlh.go.id/portal)
+
+> **Catatan:** Angka pengelolaan sampah mengacu pada tampilan dashboard SIPSN dengan keterangan update 2026 saat diakses. Data komposisi sampah pada portal perlu disesuaikan dengan tahun dan wilayah yang dipilih. Data statistik ini digunakan sebagai konteks pengembangan proyek dan belum terintegrasi secara langsung ke dalam website.
+
 ## Tentang Proyek
 
 LokaKarya menggabungkan dua kebutuhan dalam satu pengalaman:
