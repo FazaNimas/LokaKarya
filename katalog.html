@@ -1,0 +1,412 @@
+
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Katalog Produk — LokaKarya</title>
+    <meta name="description" content="Jelajahi seluruh katalog produk daur ulang LokaKarya.">
+
+    <link rel="icon" href="assets/img/logo/logo-leaf.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Warna filter aktif -->
+    <style>
+        #productFilters .chip[aria-pressed="true"] {
+            background-color: var(--forest) !important;
+            border-color: var(--forest) !important;
+            color: #fff !important;
+        }
+
+        #productFilters .chip[aria-pressed="false"] {
+            background-color: #fff;
+            color: var(--text);
+        }
+
+        #productFilters .chip {
+            cursor: pointer;
+            transition: background-color .2s, color .2s, border-color .2s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container">
+            <nav class="navbar navbar-expand-xl nav-panel" aria-label="Navigasi utama">
+
+                <a class="brand" href="index.html">
+                    <img src="assets/img/logo/logo-leaf.svg" alt="" width="28" height="28">
+                    <span>LokaKarya</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navmenu" aria-controls="navmenu"
+                    aria-expanded="false" aria-label="Buka menu navigasi">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div id="navmenu" class="collapse navbar-collapse">
+                    <ul class="navbar-nav nav-links mx-auto">
+
+                        <li>
+                            <a class="nav-link" href="index.html#beranda">
+                                <img src="assets/img/icons/nav-home.svg" alt="" width="17" height="17">
+                                Beranda
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="nav-link active" aria-current="page" href="katalog.html">
+                                <img src="assets/img/icons/nav-bag.svg" alt="" width="17" height="17">
+                                Katalog Produk
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="nav-link" href="lokasi.html">
+                                <img src="assets/img/icons/nav-pin.svg" alt="" width="17" height="17">
+                                Lokasi Bank Sampah
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="nav-link" href="index.html#kontak">
+                                <img src="assets/img/icons/nav-mail.svg" alt="" width="17" height="17">
+                                Kontak
+                            </a>
+                        </li>
+
+                    </ul>
+
+                    <a class="btn btn-primary nav-cta" href="index.html#form-setor">
+                        Setor Sampah
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- Hero Katalog -->
+        <section class="page-hero" aria-labelledby="katalog-title">
+            <div class="container">
+                <p class="eyebrow">Karya UMKM</p>
+                <h1 id="katalog-title">Jelajahi Katalog Produk</h1>
+                <p>
+                    Temukan berbagai pilihan karya UMKM dari bahan daur ulang.
+                    Dukung produk lokal dan ikut menjaga lingkungan.
+                </p>
+            </div>
+        </section>
+
+        <!-- Daftar Produk -->
+        <section class="directory-section" aria-label="Daftar katalog produk">
+            <div class="container">
+
+                <div class="directory-panel">
+
+                    <div class="directory-toolbar">
+                        <fieldset class="chip-group" id="productFilters">
+                            <legend class="visually-hidden">Filter kategori produk</legend>
+                        </fieldset>
+                    </div>
+
+                    <div class="list-head">
+                        <h2 id="productCount" aria-live="polite"></h2>
+                        <p>Seluruh produk merupakan data simulasi.</p>
+                    </div>
+
+                    <div id="products" class="row g-3 g-lg-4"></div>
+
+                    <div class="text-center mt-4">
+                        <button id="loadMore" type="button" class="btn btn-ghost">
+                            Muat Lebih Banyak
+                        </button>
+                    </div>
+
+                    <p id="productStatus" class="visually-hidden"
+                        role="status" aria-live="polite"></p>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="kontak" class="site-footer">
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-6">
+                    <img class="footer-logo" src="assets/img/logo/Logo%20LokaKarya.svg"
+                        alt="LokaKarya" width="157" height="33">
+
+                    <p class="footer-tagline">
+                        Karya lokal, dampak berarti. Temukan produk daur ulang UMKM
+                        dan bank sampah di sekitarmu.
+                    </p>
+                </div>
+
+                <nav class="col-6 col-lg-3" aria-labelledby="footer-jelajahi">
+                    <h2 id="footer-jelajahi">Jelajahi</h2>
+                    <a href="katalog.html">Katalog Produk</a>
+                    <a href="lokasi.html">Lokasi Bank Sampah</a>
+                    <a href="index.html#form-setor">Setor Sampah</a>
+                </nav>
+
+                <div class="col-6 col-lg-3">
+                    <h2>Hubungi kami</h2>
+
+                    <a href="mailto:halo@lokakarya.id">halo@lokakarya.id</a>
+
+                    <a href="https://wa.me/6281200002026"
+                        target="_blank" rel="noopener">
+                        +62 812 0000 2026
+                    </a>
+
+                    <div class="socials">
+                        <a href="https://www.instagram.com/" target="_blank"
+                            rel="noopener" aria-label="Instagram LokaKarya">
+                            <img src="assets/img/icons/social-instagram.svg"
+                                alt="" width="20" height="20">
+                        </a>
+
+                        <a href="https://wa.me/6281200002026" target="_blank"
+                            rel="noopener" aria-label="WhatsApp LokaKarya">
+                            <img src="assets/img/icons/social-chat.svg"
+                                alt="" width="20" height="20">
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 LokaKarya</span>
+                <span>Data simulasi untuk praktikum</span>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+    <script src="assets/js/navbar.js"></script>
+    <script src="assets/js/data.js"></script>
+
+    <!-- Script Katalog -->
+    <script>
+        const gridProduk = document.getElementById('products');
+        const filterProduk = document.getElementById('productFilters');
+        const jumlahProduk = document.getElementById('productCount');
+        const statusProduk = document.getElementById('productStatus');
+        const tombolMuat = document.getElementById('loadMore');
+
+        let kategoriAktif = 'Semua';
+        let jumlahTampil = 8;
+
+        // Data produk asli
+        const produkAsli = LOKAKARYA_DATA.products;
+
+        // Gandakan data produk sementara sebanyak 4 kali
+        const semuaProduk = [
+            ...produkAsli,
+            ...produkAsli.map(produk => ({
+                ...produk,
+                id: produk.id + '-2'
+            })),
+            ...produkAsli.map(produk => ({
+                ...produk,
+                id: produk.id + '-3'
+            })),
+            ...produkAsli.map(produk => ({
+                ...produk,
+                id: produk.id + '-4'
+            }))
+        ];
+
+        // Format harga
+        function formatHarga(produk) {
+            return produk.priceFormatted.replace('Rp', 'Rp ');
+        }
+
+        // Link WhatsApp
+        function buatLinkWhatsApp(pesan) {
+            const nomor = LOKAKARYA_DATA.meta.contact.whatsappNumber;
+
+            return 'https://wa.me/' + nomor +
+                '?text=' + encodeURIComponent(pesan);
+        }
+
+        // Membuat filter kategori
+        // Tidak membuat tombol Semua manual karena sudah ada di data.js
+        function tampilkanFilter() {
+            filterProduk.innerHTML = LOKAKARYA_DATA.categories.map(function (kategori) {
+                return `
+                    <button
+                        type="button"
+                        class="chip"
+                        data-category="${kategori.name}"
+                        aria-pressed="${kategori.name === kategoriAktif ? 'true' : 'false'}">
+                        ${kategori.name}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Memperbarui warna tombol aktif
+        function perbaruiFilterAktif() {
+            filterProduk.querySelectorAll('.chip').forEach(function (chip) {
+                const aktif = chip.dataset.category === kategoriAktif;
+
+                chip.setAttribute(
+                    'aria-pressed',
+                    aktif ? 'true' : 'false'
+                );
+            });
+        }
+
+        // Menampilkan produk
+        function tampilkanProduk() {
+            const daftarProduk = semuaProduk.filter(function (produk) {
+                return kategoriAktif === 'Semua' ||
+                    produk.category === kategoriAktif;
+            });
+
+            const produkDitampilkan = daftarProduk.slice(0, jumlahTampil);
+
+            jumlahProduk.textContent = daftarProduk.length + ' Produk';
+
+            statusProduk.textContent =
+                'Menampilkan ' + produkDitampilkan.length +
+                ' dari ' + daftarProduk.length +
+                ' produk kategori ' + kategoriAktif + '.';
+
+            let html = '';
+
+            produkDitampilkan.forEach(function (produk) {
+                const linkDetail = 'produk.html?id=' + produk.id;
+
+                html += `
+                    <div class="col-6 col-lg-3">
+                        <article class="product-card">
+
+                            <a class="product-media" href="${linkDetail}"
+                                tabindex="-1" aria-hidden="true">
+                                <img src="${produk.image}" alt=""
+                                    loading="lazy" width="564" height="564">
+                            </a>
+
+                            <div class="product-info">
+                                <span class="tag">${produk.category}</span>
+
+                                <h3>
+                                    <a href="${linkDetail}">${produk.name}</a>
+                                </h3>
+
+                                <p class="material">
+                                    Bahan: ${produk.materials}
+                                </p>
+
+                                <strong class="price">
+                                    ${formatHarga(produk)}
+                                </strong>
+
+                                <a class="btn btn-wa"
+                                    href="${buatLinkWhatsApp(produk.whatsappText)}"
+                                    target="_blank" rel="noopener">
+                                    Beli via WhatsApp
+                                </a>
+
+                                <a class="link-market" href="${linkDetail}">
+                                    Lihat Detail Produk
+                                </a>
+                            </div>
+
+                        </article>
+                    </div>
+                `;
+            });
+
+            if (produkDitampilkan.length === 0) {
+                html = `
+                    <div class="col-12">
+                        <div class="empty-state">
+                            <p>Belum ada produk pada kategori ini.</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            gridProduk.innerHTML = html;
+
+            // Tombol Muat Lebih Banyak
+            tombolMuat.hidden =
+                produkDitampilkan.length >= daftarProduk.length;
+        }
+
+        // Klik filter kategori
+        filterProduk.addEventListener('click', function (event) {
+            const tombol = event.target.closest('.chip[data-category]');
+
+            if (!tombol) return;
+
+            kategoriAktif = tombol.dataset.category;
+            jumlahTampil = 8;
+
+            perbaruiFilterAktif();
+            tampilkanProduk();
+        });
+
+        // Klik Muat Lebih Banyak
+        tombolMuat.addEventListener('click', function () {
+            jumlahTampil += 8;
+            tampilkanProduk();
+        });
+
+        // Membaca kategori dari URL landing page
+        const parameterKategori = new URLSearchParams(window.location.search);
+        const kategoriDariURL = parameterKategori.get('kategori');
+
+        if (
+            kategoriDariURL &&
+            LOKAKARYA_DATA.categories.some(function (kategori) {
+                return kategori.name === kategoriDariURL;
+            })
+        ) {
+            kategoriAktif = kategoriDariURL;
+        }
+
+        // Jalankan katalog
+        tampilkanFilter();
+        perbaruiFilterAktif();
+        tampilkanProduk();
+
+    </script>
+
+</body>
+</html>

@@ -137,46 +137,44 @@ function siapkanCarousel() {
   lanjut();
 }
 
+
 /* ---------- Katalog produk ---------- */
 function siapkanKatalog() {
   const grid = document.getElementById('products');
   const wadahFilter = document.getElementById('productFilters');
-  const tombolMuat = document.getElementById('loadMore');
+
+  // Pastikan elemen katalog tersedia
+  if (!grid || !wadahFilter) return;
 
   let chip = '';
+
   for (let i = 0; i < LOKAKARYA_DATA.categories.length; i++) {
     const nama = LOKAKARYA_DATA.categories[i].name;
-    chip += '<button type="button" class="chip" data-category="' + nama + '" aria-pressed="' + (nama === kategoriAktif) + '">' + nama + '</button>';
+
+    chip += '<button type="button" class="chip" data-category="' +
+      nama + '" aria-pressed="' + (nama === 'Semua') + '">' +
+      nama + '</button>';
   }
+
   wadahFilter.innerHTML = chip;
 
+  // Filter landing page diarahkan ke halaman katalog
   wadahFilter.addEventListener('click', function (event) {
     const diklik = event.target.closest('.chip');
+
     if (diklik) {
-      pilihKategori(diklik.dataset.category);
+      window.location.href =
+        'katalog.html?kategori=' +
+        encodeURIComponent(diklik.dataset.category);
     }
   });
 
-  // Tombol "Tampilkan semua produk" saat kategori kosong
-  grid.addEventListener('click', function (event) {
-    if (event.target.closest('[data-reset-products]')) {
-      pilihKategori('Semua');
-    }
-  });
-
-  tombolMuat.addEventListener('click', function () {
-    const urutanBaru = jumlahTampil;
-    jumlahTampil += PRODUK_PER_MUAT;
-    tampilkanProduk();
-    // Pindahkan fokus ke produk pertama yang baru dimuat (untuk pengguna keyboard)
-    const kartuBaru = grid.children[urutanBaru];
-    if (kartuBaru) {
-      kartuBaru.querySelector('h3 a').focus({ preventScroll: true });
-    }
-  });
+  // Tampilkan 4 produk saat landing page pertama dibuka
+  kategoriAktif = 'Semua';
+  jumlahTampil = 4;
 
   tampilkanProduk();
-  // Saat halaman baru dibuka, pembaca layar tidak perlu diberi pengumuman
+
   document.getElementById('productStatus').textContent = '';
 }
 
